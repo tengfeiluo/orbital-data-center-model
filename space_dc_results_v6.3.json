@@ -1,0 +1,928 @@
+{
+ "version": "v6.3",
+ "architecture_totals_t": {
+  "1": {
+   "LEO": 447.6411113148801,
+   "SSO_A": 217.85476882714468,
+   "SSO_B": 289.7646062848223,
+   "GEO": 317.1290741271487
+  },
+  "81": {
+   "LEO": 467.20634949267514,
+   "SSO_A": 237.4200070049398,
+   "SSO_B": 309.3298444626174,
+   "GEO": 336.69431230494376
+  },
+  "360": {
+   "LEO": 483.5974463335689,
+   "SSO_A": 253.8111038458335,
+   "SSO_B": 325.7209413035111,
+   "GEO": 353.08540914583745
+  },
+  "1000": {
+   "LEO": 500.57181300029293,
+   "SSO_A": 270.7854705125576,
+   "SSO_B": 342.6953079702352,
+   "GEO": 370.05977581256155
+  }
+ },
+ "architecture_shield_t": {
+  "1": 4.900990896797486,
+  "81": 21.205356044960087,
+  "360": 34.86460341237147,
+  "1000": 49.00990896797489
+ },
+ "shield_arch_mm": 10.0,
+ "eol_cell_totals_t": {
+  "LEO": 453.2652417348198,
+  "SSO_A": 218.68014358098193,
+  "SSO_B": 292.5656357896554,
+  "GEO": 318.0819793930141
+ },
+ "eol_eta": 0.2782758620689655,
+ "pv_operating": {
+  "LEO": {
+   "T_C": 57.51318721579844,
+   "eta": 0.27963590082109907
+  },
+  "SSO_A": {
+   "T_C": 52.573498146544694,
+   "eta": 0.28304428627888417
+  },
+  "SSO_B": {
+   "T_C": 52.573498146544694,
+   "eta": 0.28304428627888417
+  },
+  "GEO": {
+   "T_C": 32.571284789964125,
+   "eta": 0.2968458134949247
+  }
+ },
+ "architecture_ceiling_per_kg": {
+  "1": {
+   "LEO": 213.82084348520004,
+   "SSO_A": 439.35232868803706,
+   "SSO_B": 330.3198455711929,
+   "GEO": 301.81717101606506
+  },
+  "81": {
+   "LEO": 204.86665068643427,
+   "SSO_A": 403.1463110773497,
+   "SSO_B": 309.4269813062515,
+   "GEO": 284.27863644251585
+  },
+  "360": {
+   "LEO": 197.92288136686952,
+   "SSO_A": 377.1111608187872,
+   "SSO_B": 293.8558375060432,
+   "GEO": 271.0817199485752
+  },
+  "1000": {
+   "LEO": 191.21132575625865,
+   "SSO_A": 353.471697793923,
+   "SSO_B": 279.3005850208878,
+   "GEO": 258.64740308463155
+  }
+ },
+ "extras": {
+  "coating_alpha_0p25_net_loss_pct": {
+   "LEO": 1.4209039153850633,
+   "SSO": 0.7544140889960249
+  },
+  "direct_solar_bound_SSO": {
+   "absorbed_Wm2_planform": 84.67076083551372,
+   "area_increase_pct": 7.7631072378976596,
+   "note": "geometric bound for a radial-normal double-sided panel at beta_min with alpha 0.12; the baseline assumes both faces edge-on to the Sun (no direct solar)"
+  },
+  "loss_heat_worst_orbit_kW": {
+   "LEO": 442.1129006598603,
+   "SSO_A": 4.849394123979573,
+   "SSO_B": 242.46970619897849,
+   "GEO": 56.82055567161061
+  },
+  "battery_t_if_sqrt_split": {
+   "LEO": 136.21810248860197,
+   "SSO_A": 0.7803741024485437,
+   "SSO_B": 39.01870512242718,
+   "GEO": 84.88218982557228
+  },
+  "capacity_convention": "installed capacity = E_eclipse / eta_rt (all round-trip loss assigned to discharge; conservative)",
+  "matched_DoD": {
+   "SSO_B_at_25pct_t": 333.23860902360497,
+   "LEO_at_50pct_t": 355.6080297566766,
+   "SSO_B_25_vs_LEO_25_saving_pct": 24.565676457284912,
+   "SSO_B_50_vs_LEO_50_saving_pct": 20.16957057946317
+  },
+  "pump_power_kW": 87.91666666666667,
+  "radiator_sizing_load_MW": 10.71,
+  "nominal_heat_load_MW": 10.2,
+  "heritage_radiator_t": {
+   "LEO": 142.48677060456978,
+   "SSO_A": 140.32731304462433,
+   "SSO_B": 140.32731304462433,
+   "GEO": 121.39731500539295
+  },
+  "kg_per_kW_PV_output": {
+   "LEO": 23.598751579357177,
+   "SSO_A": 19.489283178140283,
+   "SSO_B": 20.1615307813945,
+   "GEO": 28.52100677749838
+  }
+ },
+ "labels": {
+  "servers": "5 kg/kW",
+  "radiator": "5 kg/m\u00b2 planform",
+  "battery": "190 Wh/kg",
+  "transport": "LHPs + pumped loops",
+  "structure": "20% of subsystems",
+  "sizing": "10.71 MW (10.2 nominal + 5%)"
+ },
+ "generated": "2026-09-25T21:49:24",
+ "script_sha256": "810b83606f692127fc01dcc1c61ed09ba6e11651ec62a9d058af8492895bd0c3",
+ "params": {
+  "pv_temp_model": true,
+  "pv_alpha": 0.91,
+  "pv_eps_front": 0.85,
+  "pv_eps_back": 0.85,
+  "pv_alpha_back": 0.9,
+  "pv_gamma_per_K": -0.0023,
+  "pv_Tref_K": 301.15,
+  "shield_mm": 0.0,
+  "rho_Al": 2700.0,
+  "n_nodes": 1,
+  "rack_kW": 125.0,
+  "rack_m3": 1.6,
+  "enclosure_pack": 1.3,
+  "Q_IT": 10000000.0,
+  "overhead_frac": 0.02,
+  "sigma": 5.670374419e-08,
+  "eps": 0.9,
+  "alpha": 0.12,
+  "S": 1361.0,
+  "IR": 240.0,
+  "albedo": 0.3,
+  "T_rad": 340.0,
+  "R": 6378.137,
+  "mu": 398600.4418,
+  "J2": 0.00108262668,
+  "R_view": 6371.0,
+  "albedo_k": {
+   "LEO": 0.35,
+   "SSO": 0.2,
+   "GEO": 0.35
+  },
+  "pv_eta": 0.3,
+  "pv_kgm2": 2.5,
+  "eta_rt": 0.9,
+  "e_pack": 190.0,
+  "servers_kg_per_kW": 5.0,
+  "rad_kgm2": 5.0,
+  "n_lhp": 3333,
+  "lhp_kg": 3.5,
+  "pumped_loop_t": 2.0,
+  "lhp_counted": true,
+  "struct_frac": 0.2,
+  "ground_capex_M": 125000000.0,
+  "elec_price": 0.07,
+  "PUE_ground": 1.3,
+  "maint_frac": 0.02,
+  "years": 10,
+  "replace_launch": 0.2,
+  "life_years": 5.0,
+  "capex_amort_years": 10.0,
+  "prices": {
+   "LEO": [
+    1400,
+    200
+   ],
+   "SSO": [
+    1400,
+    200
+   ],
+   "GEO": [
+    3000,
+    1000
+   ]
+  },
+  "DoD": {
+   "LEO": 0.25,
+   "SSO_A": 0.5,
+   "SSO_B": 0.5,
+   "GEO": 0.8
+  },
+  "P_hk_frac": 0.02,
+  "cp_Al": 900.0,
+  "T_freeze_NH3": 195.4,
+  "rad_margin": 1.05,
+  "pump": {
+   "m_dot_kg_s": 211.0,
+   "rho_NH3": 600.0,
+   "dP_kPa": 150.0,
+   "eta_pump": 0.6
+  },
+  "transport_t": 13.6655
+ },
+ "P_total_W": 10200000.0,
+ "ground_budget_M": 229.716,
+ "cost_basis": {
+  "life_years": 5.0,
+  "capex_amort_years": 10.0,
+  "annual_budget_M": 22.9716,
+  "annual_budget_items_M": {
+   "construction_amortized": 12.5,
+   "electricity": 7.971600000000001,
+   "maintenance": 2.5
+  },
+  "annual_budget_amort15_M": 18.804933333333334,
+  "annual_budget_amort10_M": 22.9716,
+  "ten_year_total_legacy_M": 229.716,
+  "note": "launch cost of ONE deployment = (1+replace_launch) x M x price; annualized = that / life_years; compared with the terrestrial ANNUAL budget = capex/capex_amort_years + electricity + maintenance. Over a 10-year horizon the 5-year baseline is equivalent to two deployments against 10 years of terrestrial budget."
+ },
+ "orbits": {
+  "LEO": {
+   "alt_km": 400.0,
+   "period_min": 92.56040452087046,
+   "ecl_max_min": 36.10777846674009,
+   "ecl_frac_max": 0.3900996182292887,
+   "cycles_per_yr": 5682.343359696606,
+   "note": "storage sized to the beta=0 worst-case eclipse (inclination-independent bound); eclipses occur every orbit"
+  },
+  "SSO": {
+   "alt_km": 600.0,
+   "inc_deg": 97.78766952549154,
+   "period_min": 96.68719643210862,
+   "beta_crit_deg": 66.06653484004894,
+   "beta_min_deg": 58.77268496852111,
+   "ecl_max_min": 20.685631863614386,
+   "ecl_frac_max": 0.2139438584108634,
+   "eclipse_days": 93,
+   "sun_fraction": 0.9565267090776497,
+   "cycles_per_yr": 1385.0851502767002,
+   "season_days_from_vernal_equinox": [
+    45,
+    137
+   ],
+   "note": "eclipse season centres on one solstice; which one depends on the 06:00/18:00 choice of ascending node"
+  },
+  "GEO": {
+   "alt_km": 35786.0,
+   "period_min": 1436.1,
+   "ecl_max_min": 72.0,
+   "ecl_frac_max": 0.05013578441612701,
+   "cycles_per_yr": 90,
+   "note": "72-min maximum eclipse at equinox; ~45-day seasons twice per year (~90 eclipses/yr)"
+  }
+ },
+ "thermal": {
+  "LEO": {
+   "F": 0.8853389732040488,
+   "q_env_Wm2": 206.4155421279615,
+   "T_sink_nadir_K": 252.18661777884589,
+   "T_sink_whole_panel_K": 212.06282286519018,
+   "q_double_Wm2": 1157.5390423980195,
+   "q_deepspace_double_Wm2": 1363.954584525981,
+   "area_planform_m2": 9252.38770159544,
+   "rad_mass_t": 46.261938507977206
+  },
+  "SSO": {
+   "F": 0.8352664637795604,
+   "q_env_Wm2": 188.6024993082537,
+   "T_sink_nadir_K": 246.56038492222908,
+   "T_sink_whole_panel_K": 207.33174382467843,
+   "q_double_Wm2": 1175.3520852177273,
+   "q_deepspace_double_Wm2": 1363.954584525981,
+   "area_planform_m2": 9112.163184715866,
+   "rad_mass_t": 45.56081592357933
+  },
+  "GEO": {
+   "F": 0.02283893321535773,
+   "q_env_Wm2": 5.324865304654153,
+   "T_sink_nadir_K": 101.06798218241559,
+   "T_sink_whole_panel_K": 84.98770391411956,
+   "q_double_Wm2": 1358.629719221327,
+   "q_deepspace_double_Wm2": 1363.954584525981,
+   "area_planform_m2": 7882.942532817724,
+   "rad_mass_t": 39.41471266408862
+  }
+ },
+ "scenarios": {
+  "LEO": {
+   "key": "LEO",
+   "orbit": "LEO",
+   "policy": "full",
+   "ecl_load_MW": 10.2,
+   "ecl_max_min": 36.10777846674009,
+   "sunlit_arc_min": 56.45262605413037,
+   "DoD": 0.25,
+   "duty_fraction": 1.0,
+   "downtime_h_per_yr": 0.0,
+   "E_eclipse_kWh": 6138.322339345816,
+   "E_stored_kWh": 6820.358154828684,
+   "battery_t": 143.58648747007754,
+   "pv_area_m2": 45847.73702168581,
+   "pv_t": 114.61934255421453,
+   "pv_recharge_kW": 7248.9362832710995,
+   "pv_area_no_recharge_m2": 26800.88402119644,
+   "pv_T_K": 330.6631872157984,
+   "pv_eta_operating": 0.27963590082109907,
+   "shield_t": 0.0,
+   "n_nodes": 1,
+   "servers_t": 50.0,
+   "radiator_t": 46.261938507977206,
+   "radiator_area_m2": 9252.38770159544,
+   "transport_t": 13.6655,
+   "subtotal_t": 368.13326853226926,
+   "structure_t": 73.62665370645385,
+   "total_t": 441.7599222387231,
+   "kg_per_kW_IT": 44.175992223872306,
+   "fractions": {
+    "servers": 0.11318364904315709,
+    "radiator": 0.10472190024286013,
+    "pv": 0.25946070882427236,
+    "battery": 0.32503285210305854,
+    "transport": 0.03093422311998526,
+    "shield": 0.0,
+    "structure": 0.16666666666666666
+   },
+   "launch_ceiling_per_kg": 216.66745936331563,
+   "launch_ceiling_duty_normalized_per_kg": 216.66745936331563,
+   "launch_ceiling_per_kg_life10": 433.33491872663126,
+   "launch_ceiling_duty_normalized_per_kg_life10": 433.33491872663126,
+   "launch_ceiling_per_kg_amort15": 177.36758122333055,
+   "launch_ceiling_per_kg_10yr_total_legacy": 433.33491872663126,
+   "economics": [
+    {
+     "price": 1400,
+     "launch_M": 742.1566693610548,
+     "launch_annual_M": 148.43133387221096,
+     "annual_budget_M": 22.9716,
+     "launch_share_annual": 6.461514821440864,
+     "residual_annual_M": -125.45973387221095,
+     "residual_annual_duty_M": -125.45973387221095,
+     "launch_share_annual_life10": 3.230757410720432,
+     "residual_annual_life10_M": -51.244066936105476,
+     "launch_share_annual_amort15": 7.893212448092217,
+     "residual_annual_amort15_M": -129.62640053887762,
+     "launch_over_budget": 3.230757410720432,
+     "allowable_nonlaunch_M": -512.4406693610548
+    },
+    {
+     "price": 200,
+     "launch_M": 106.02238133729354,
+     "launch_annual_M": 21.204476267458706,
+     "annual_budget_M": 22.9716,
+     "launch_share_annual": 0.9230735459201235,
+     "residual_annual_M": 1.767123732541293,
+     "residual_annual_duty_M": 1.767123732541293,
+     "launch_share_annual_life10": 0.46153677296006174,
+     "residual_annual_life10_M": 12.369361866270646,
+     "launch_share_annual_amort15": 1.127601778298888,
+     "residual_annual_amort15_M": -2.399542934125371,
+     "launch_over_budget": 0.46153677296006174,
+     "allowable_nonlaunch_M": 123.69361866270647
+    }
+   ]
+  },
+  "SSO_A": {
+   "key": "SSO_A",
+   "orbit": "SSO",
+   "policy": "curtail",
+   "ecl_load_MW": 0.204,
+   "ecl_max_min": 20.685631863614386,
+   "sunlit_arc_min": 76.00156456849423,
+   "DoD": 0.5,
+   "duty_fraction": 0.9565267090776497,
+   "downtime_h_per_yr": 380.82602847978865,
+   "E_eclipse_kWh": 70.33114833628892,
+   "E_stored_kWh": 78.14572037365436,
+   "battery_t": 0.8225865302489933,
+   "pv_area_m2": 26638.298935464572,
+   "pv_t": 66.59574733866143,
+   "pv_recharge_kW": 61.69271973596893,
+   "pv_area_no_recharge_m2": 26478.150979824866,
+   "pv_T_K": 325.72349814654467,
+   "pv_eta_operating": 0.28304428627888417,
+   "shield_t": 0.0,
+   "n_nodes": 1,
+   "servers_t": 50.0,
+   "radiator_t": 45.56081592357933,
+   "radiator_area_m2": 9112.163184715866,
+   "transport_t": 13.6655,
+   "subtotal_t": 176.64464979248976,
+   "structure_t": 35.32892995849795,
+   "total_t": 211.9735797509877,
+   "kg_per_kW_IT": 21.19735797509877,
+   "fractions": {
+    "servers": 0.2358784526766809,
+    "radiator": 0.21493629525481953,
+    "pv": 0.31417003674181293,
+    "battery": 0.003880608758956246,
+    "transport": 0.06446793990106366,
+    "shield": 0.0,
+    "structure": 0.16666666666666666
+   },
+   "launch_ceiling_per_kg": 451.54212195897026,
+   "launch_ceiling_duty_normalized_per_kg": 431.9120999273526,
+   "launch_ceiling_per_kg_life10": 903.0842439179405,
+   "launch_ceiling_duty_normalized_per_kg_life10": 863.8241998547052,
+   "launch_ceiling_per_kg_amort15": 369.6398814462339,
+   "launch_ceiling_per_kg_10yr_total_legacy": 903.0842439179405,
+   "economics": [
+    {
+     "price": 1400,
+     "launch_M": 356.11561398165935,
+     "launch_annual_M": 71.22312279633186,
+     "annual_budget_M": 22.9716,
+     "launch_share_annual": 3.100485938999977,
+     "residual_annual_M": -48.25152279633187,
+     "residual_annual_duty_M": -49.25017384608373,
+     "launch_share_annual_life10": 1.5502429694999884,
+     "residual_annual_life10_M": -12.639961398165934,
+     "launch_share_annual_amort15": 3.7874701033947753,
+     "residual_annual_amort15_M": -52.418189462998534,
+     "launch_over_budget": 1.5502429694999884,
+     "allowable_nonlaunch_M": -126.39961398165936
+    },
+    {
+     "price": 200,
+     "launch_M": 50.873659140237045,
+     "launch_annual_M": 10.17473182804741,
+     "annual_budget_M": 22.9716,
+     "launch_share_annual": 0.4429265627142824,
+     "residual_annual_M": 12.79686817195259,
+     "residual_annual_duty_M": 11.798217122200727,
+     "launch_share_annual_life10": 0.2214632813571412,
+     "residual_annual_life10_M": 17.884234085976296,
+     "launch_share_annual_amort15": 0.5410671576278251,
+     "residual_annual_amort15_M": 8.630201505285926,
+     "launch_over_budget": 0.2214632813571412,
+     "allowable_nonlaunch_M": 178.84234085976297
+    }
+   ]
+  },
+  "SSO_B": {
+   "key": "SSO_B",
+   "orbit": "SSO",
+   "policy": "full",
+   "ecl_load_MW": 10.2,
+   "ecl_max_min": 20.685631863614386,
+   "sunlit_arc_min": 76.00156456849423,
+   "DoD": 0.5,
+   "duty_fraction": 1.0,
+   "downtime_h_per_yr": 0.0,
+   "E_eclipse_kWh": 3516.5574168144453,
+   "E_stored_kWh": 3907.286018682717,
+   "battery_t": 41.12932651244965,
+   "pv_area_m2": 34485.54876181019,
+   "pv_t": 86.21387190452548,
+   "pv_recharge_kW": 3084.6359867984456,
+   "pv_area_no_recharge_m2": 26478.150979824866,
+   "pv_T_K": 325.72349814654467,
+   "pv_eta_operating": 0.28304428627888417,
+   "shield_t": 0.0,
+   "n_nodes": 1,
+   "servers_t": 50.0,
+   "radiator_t": 45.56081592357933,
+   "radiator_area_m2": 9112.163184715866,
+   "transport_t": 13.6655,
+   "subtotal_t": 236.56951434055446,
+   "structure_t": 47.313902868110894,
+   "total_t": 283.8834172086653,
+   "kg_per_kW_IT": 28.388341720866535,
+   "fractions": {
+    "servers": 0.17612863932537512,
+    "radiator": 0.1604912903034782,
+    "pv": 0.30369463899032517,
+    "battery": 0.14488104630013665,
+    "transport": 0.04813771841401827,
+    "shield": 0.0,
+    "structure": 0.16666666666666669
+   },
+   "launch_ceiling_per_kg": 337.1630542605656,
+   "launch_ceiling_duty_normalized_per_kg": 337.1630542605656,
+   "launch_ceiling_per_kg_life10": 674.3261085211312,
+   "launch_ceiling_duty_normalized_per_kg_life10": 674.3261085211312,
+   "launch_ceiling_per_kg_amort15": 276.00727671703265,
+   "launch_ceiling_per_kg_10yr_total_legacy": 674.3261085211312,
+   "economics": [
+    {
+     "price": 1400,
+     "launch_M": 476.9241409105577,
+     "launch_annual_M": 95.38482818211153,
+     "annual_budget_M": 22.9716,
+     "launch_share_annual": 4.15229362265195,
+     "residual_annual_M": -72.41322818211154,
+     "residual_annual_duty_M": -72.41322818211154,
+     "launch_share_annual_life10": 2.076146811325975,
+     "residual_annual_life10_M": -24.720814091055765,
+     "launch_share_annual_amort15": 5.072330036556623,
+     "residual_annual_amort15_M": -76.57989484877818,
+     "launch_over_budget": 2.076146811325975,
+     "allowable_nonlaunch_M": -247.2081409105577
+    },
+    {
+     "price": 200,
+     "launch_M": 68.13202013007967,
+     "launch_annual_M": 13.626404026015933,
+     "annual_budget_M": 22.9716,
+     "launch_share_annual": 0.5931848032359929,
+     "residual_annual_M": 9.345195973984067,
+     "residual_annual_duty_M": 9.345195973984067,
+     "launch_share_annual_life10": 0.29659240161799644,
+     "residual_annual_life10_M": 16.158397986992032,
+     "launch_share_annual_amort15": 0.7246185766509461,
+     "residual_annual_amort15_M": 5.178529307317402,
+     "launch_over_budget": 0.29659240161799644,
+     "allowable_nonlaunch_M": 161.5839798699203
+    }
+   ]
+  },
+  "GEO": {
+   "key": "GEO",
+   "orbit": "GEO",
+   "policy": "full",
+   "ecl_load_MW": 10.2,
+   "ecl_max_min": 72.0,
+   "sunlit_arc_min": 1364.1,
+   "DoD": 0.8,
+   "duty_fraction": 1.0,
+   "downtime_h_per_yr": 0.0,
+   "E_eclipse_kWh": 12240.0,
+   "E_stored_kWh": 13600.0,
+   "battery_t": 89.47368421052632,
+   "pv_area_m2": 26727.73626715125,
+   "pv_t": 66.81934066787812,
+   "pv_recharge_kW": 598.1966131515285,
+   "pv_area_no_recharge_m2": 25247.077793796147,
+   "pv_T_K": 305.7212847899641,
+   "pv_eta_operating": 0.2968458134949247,
+   "shield_t": 0.0,
+   "n_nodes": 1,
+   "servers_t": 50.0,
+   "radiator_t": 39.41471266408862,
+   "radiator_area_m2": 7882.942532817724,
+   "transport_t": 13.6655,
+   "subtotal_t": 259.3732375424931,
+   "structure_t": 51.87464750849862,
+   "total_t": 311.24788505099167,
+   "kg_per_kW_IT": 31.12478850509917,
+   "fractions": {
+    "servers": 0.16064366185752077,
+    "radiator": 0.12663447546842388,
+    "pv": 0.21468207135586198,
+    "battery": 0.2874676054292477,
+    "transport": 0.043905519222279005,
+    "shield": 0.0,
+    "structure": 0.16666666666666669
+   },
+   "launch_ceiling_per_kg": 307.52016189385205,
+   "launch_ceiling_duty_normalized_per_kg": 307.52016189385205,
+   "launch_ceiling_per_kg_life10": 615.0403237877041,
+   "launch_ceiling_duty_normalized_per_kg_life10": 615.0403237877041,
+   "launch_ceiling_per_kg_amort15": 251.74111263776848,
+   "launch_ceiling_per_kg_10yr_total_legacy": 615.0403237877041,
+   "economics": [
+    {
+     "price": 3000,
+     "launch_M": 1120.4923861835698,
+     "launch_annual_M": 224.098477236714,
+     "annual_budget_M": 22.9716,
+     "launch_share_annual": 9.75545792355404,
+     "residual_annual_M": -201.12687723671397,
+     "residual_annual_duty_M": -201.12687723671397,
+     "launch_share_annual_life10": 4.87772896177702,
+     "residual_annual_life10_M": -89.07763861835699,
+     "launch_share_annual_amort15": 11.917004610672056,
+     "residual_annual_amort15_M": -205.29354390338062,
+     "launch_over_budget": 4.87772896177702,
+     "allowable_nonlaunch_M": -890.7763861835699
+    },
+    {
+     "price": 1000,
+     "launch_M": 373.49746206119,
+     "launch_annual_M": 74.699492412238,
+     "annual_budget_M": 22.9716,
+     "launch_share_annual": 3.251819307851347,
+     "residual_annual_M": -51.727892412238,
+     "residual_annual_duty_M": -51.727892412238,
+     "launch_share_annual_life10": 1.6259096539256734,
+     "residual_annual_life10_M": -14.378146206119,
+     "launch_share_annual_amort15": 3.9723348702240187,
+     "residual_annual_amort15_M": -55.89455907890466,
+     "launch_over_budget": 1.6259096539256734,
+     "allowable_nonlaunch_M": -143.78146206119
+    }
+   ]
+  }
+ },
+ "eclipse_transient_SSO_A": {
+  "model": "lumped aluminium radiator field, cp 900 J/kg/K, both faces radiating, Earth IR on nadir face, no fluid mass, no fin gradients",
+  "C_MJ_per_K": 41.00473433122139,
+  "area_m2": 9112.163184715866,
+  "T_start_K": 340.0,
+  "T_end_K": 233.91775195072665,
+  "minutes": 20.685631863614386,
+  "T_eq_eclipse_K": 205.0447426871987,
+  "T_freeze_NH3_K": 195.4,
+  "margin_K": 38.51775195072665,
+  "reheat_MJ": 4349.874398519182,
+  "reheat_min_at_full_load": 7.107637906077096,
+  "housekeeping_heat_MJ": 253.19213401064005,
+  "T_per_minute": [
+   339.7,
+   325.5,
+   313.7,
+   303.7,
+   295.2,
+   287.8,
+   281.3,
+   275.5,
+   270.4,
+   265.7,
+   261.6,
+   257.8,
+   254.3,
+   251.2,
+   248.3,
+   245.6,
+   243.2,
+   240.9,
+   238.8,
+   236.9,
+   235.1
+  ],
+  "caveat": "thin fin regions and fluid headers cool faster than the lumped average; a distributed model must demonstrate the margin"
+ },
+ "sensitivity_totals_t": {
+  "servers_kg_per_kW": {
+   "2.5": {
+    "LEO": 411.7599222387231,
+    "SSO_A": 181.9735797509877,
+    "SSO_B": 253.88341720866535,
+    "GEO": 281.24788505099167
+   },
+   "5.0": {
+    "LEO": 441.7599222387231,
+    "SSO_A": 211.9735797509877,
+    "SSO_B": 283.8834172086653,
+    "GEO": 311.24788505099167
+   },
+   "12.8": {
+    "LEO": 535.3599222387231,
+    "SSO_A": 305.5735797509877,
+    "SSO_B": 377.48341720866534,
+    "GEO": 404.8478850509917
+   }
+  },
+  "rad_kgm2": {
+   "1.0": {
+    "LEO": 397.348461271065,
+    "SSO_A": 168.23519646435153,
+    "SSO_B": 240.14503392202917,
+    "GEO": 273.40976089346657
+   },
+   "5.0": {
+    "LEO": 441.7599222387231,
+    "SSO_A": 211.9735797509877,
+    "SSO_B": 283.8834172086653,
+    "GEO": 311.24788505099167
+   },
+   "15.4": {
+    "LEO": 557.2297207546342,
+    "SSO_A": 325.6933762962417,
+    "SSO_B": 397.60321375391936,
+    "GEO": 409.62700786055683
+   }
+  },
+  "e_pack": {
+   "150.0": {
+    "LEO": 487.70759822914795,
+    "SSO_A": 212.23680744066738,
+    "SSO_B": 297.04480169264923,
+    "GEO": 339.8794639983601
+   },
+   "190.0": {
+    "LEO": 441.7599222387231,
+    "SSO_A": 211.9735797509877,
+    "SSO_B": 283.8834172086653,
+    "GEO": 311.24788505099167
+   }
+  },
+  "transport_t": {
+   "pumped loop only (2.0 t)": {
+    "LEO": 427.7613222387231,
+    "SSO_A": 197.9749797509877,
+    "SSO_B": 269.8848172086653,
+    "GEO": 297.24928505099166
+   },
+   "baseline": {
+    "LEO": 441.7599222387231,
+    "SSO_A": 211.9735797509877,
+    "SSO_B": 283.8834172086653,
+    "GEO": 311.24788505099167
+   },
+   "x2 (27.3 t)": {
+    "LEO": 458.1585222387231,
+    "SSO_A": 228.37217975098767,
+    "SSO_B": 300.2820172086653,
+    "GEO": 327.6464850509917
+   }
+  },
+  "DoD": {
+   "LEO 50%": {
+    "LEO": 355.6080297566766,
+    "SSO_A": 211.9735797509877,
+    "SSO_B": 283.8834172086653,
+    "GEO": 311.24788505099167
+   },
+   "SSO_B 25%": {
+    "LEO": 441.7599222387231,
+    "SSO_A": 211.9735797509877,
+    "SSO_B": 333.23860902360497,
+    "GEO": 311.24788505099167
+   },
+   "GEO 50%": {
+    "LEO": 441.7599222387231,
+    "SSO_A": 211.9735797509877,
+    "SSO_B": 283.8834172086653,
+    "GEO": 375.66893768257063
+   }
+  },
+  "advanced (LDR 1 kg/m2 + PV 1000 W/kg)": {
+   "adv": {
+    "LEO": 282.26880743715276,
+    "SSO_A": 101.37200060437806,
+    "SSO_B": 153.58492710793513,
+    "GEO": 206.32207375346627
+   }
+  }
+ },
+ "sensitivity_pct": {
+  "servers_kg_per_kW": {
+   "2.5": {
+    "LEO": -6.791018942589422,
+    "SSO_A": -14.152707160600853,
+    "SSO_B": -10.567718359522493,
+    "GEO": -9.638619711451247
+   },
+   "5.0": {
+    "LEO": 0.0,
+    "SSO_A": 0.0,
+    "SSO_B": 0.0,
+    "GEO": 0.0
+   },
+   "12.8": {
+    "LEO": 21.18797910087902,
+    "SSO_A": 44.15644634107465,
+    "SSO_B": 32.97128128171023,
+    "GEO": 30.07249349972789
+   }
+  },
+  "rad_kgm2": {
+   "1.0": {
+    "LEO": -10.05330242331457,
+    "SSO_A": -20.633884344462682,
+    "SSO_B": -15.40716386913391,
+    "GEO": -12.156909644968705
+   },
+   "5.0": {
+    "LEO": 0.0,
+    "SSO_A": 0.0,
+    "SSO_B": 0.0,
+    "GEO": 0.0
+   },
+   "15.4": {
+    "LEO": 26.138586300617874,
+    "SSO_A": 53.64809929560295,
+    "SSO_B": 40.05862605974817,
+    "GEO": 31.60796507691859
+   }
+  },
+  "e_pack": {
+   "150.0": {
+    "LEO": 10.40105126729789,
+    "SSO_A": 0.12417948028660142,
+    "SSO_B": 4.636193481604378,
+    "GEO": 9.198963373735936
+   },
+   "190.0": {
+    "LEO": 0.0,
+    "SSO_A": 0.0,
+    "SSO_B": 0.0,
+    "GEO": 0.0
+   }
+  },
+  "transport_t": {
+   "pumped loop only (2.0 t)": {
+    "LEO": -3.1688252589910815,
+    "SSO_A": -6.603936215279571,
+    "SSO_B": -4.931108740920398,
+    "GEO": -4.4975727297573815
+   },
+   "baseline": {
+    "LEO": 0.0,
+    "SSO_A": 0.0,
+    "SSO_B": 0.0,
+    "GEO": 0.0
+   },
+   "x2 (27.3 t)": {
+    "LEO": 3.7121067743982383,
+    "SSO_A": 7.736152788127626,
+    "SSO_B": 5.776526209682187,
+    "GEO": 5.268662306673488
+   }
+  },
+  "DoD": {
+   "LEO 50%": {
+    "LEO": -19.501971126183506,
+    "SSO_A": 0.0,
+    "SSO_B": 0.0,
+    "GEO": 0.0
+   },
+   "SSO_B 25%": {
+    "LEO": 0.0,
+    "SSO_A": 0.0,
+    "SSO_B": 17.38572555601643,
+    "GEO": 0.0
+   },
+   "GEO 50%": {
+    "LEO": 0.0,
+    "SSO_A": 0.0,
+    "SSO_B": 0.0,
+    "GEO": 20.697667590905834
+   }
+  },
+  "advanced (LDR 1 kg/m2 + PV 1000 W/kg)": {
+   "adv": {
+    "LEO": -36.10357272640563,
+    "SSO_A": -52.17705870539948,
+    "SSO_B": -45.89859153518493,
+    "GEO": -33.71133310041141
+   }
+  }
+ },
+ "advanced_case_totals_t": {
+  "LEO": 282.26880743715276,
+  "SSO_A": 101.37200060437806,
+  "SSO_B": 153.58492710793513,
+  "GEO": 206.32207375346627
+ },
+ "advanced_case_ceiling_per_kg": {
+  "LEO": 339.09166538463865,
+  "SSO_A": 944.1956302465068,
+  "SSO_B": 623.2056869274302,
+  "GEO": 463.9106144036222
+ },
+ "advanced_case_ceiling_per_kg_life10": {
+  "LEO": 678.1833307692773,
+  "SSO_A": 1888.3912604930135,
+  "SSO_B": 1246.4113738548604,
+  "GEO": 927.8212288072444
+ },
+ "rad_density_ceiling_per_kg": {
+  "1.0": {
+   "LEO": 240.88428502735462,
+   "SSO_A": 568.9356449277942,
+   "SSO_B": 398.57163996602554,
+   "GEO": 350.07894263619625
+  },
+  "5.0": {
+   "LEO": 216.66745936331563,
+   "SSO_A": 451.54212195897026,
+   "SSO_B": 337.1630542605656,
+   "GEO": 307.52016189385205
+  },
+  "15.4": {
+   "LEO": 171.76937344687386,
+   "SSO_A": 293.88070794826444,
+   "SSO_B": 240.72994555632283,
+   "GEO": 233.66379209200684
+  }
+ },
+ "rad_density_ceiling_per_kg_life10": {
+  "1.0": {
+   "LEO": 481.76857005470924,
+   "SSO_A": 1137.8712898555884,
+   "SSO_B": 797.1432799320511,
+   "GEO": 700.1578852723925
+  },
+  "5.0": {
+   "LEO": 433.33491872663126,
+   "SSO_A": 903.0842439179405,
+   "SSO_B": 674.3261085211312,
+   "GEO": 615.0403237877041
+  },
+  "15.4": {
+   "LEO": 343.5387468937477,
+   "SSO_A": 587.7614158965289,
+   "SSO_B": 481.45989111264566,
+   "GEO": 467.3275841840137
+  }
+ },
+ "area_reduction_340_to_380K_pct": 39.76843920795633,
+ "savings_vs_LEO_pct": {
+  "SSO_A": 52.01611348608508,
+  "SSO_B": 35.73807787496457,
+  "GEO": 29.543657225927323
+ }
+}
