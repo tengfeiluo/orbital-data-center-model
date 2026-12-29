@@ -1,6 +1,6 @@
 # Orbital Data Center Model
 
-Model code and results for T. Luo, Y. Liu, and S. Moon, "Data Centers in Space: A Thermal and Energy Assessment of Orbital Computing" (manuscript under review, December 2026), University of Notre Dame. [Read the preprint](https://monsterlab.nd.edu/assets/689777/luo_data_centers_in_space_draft_2026_12_01.pdf).
+Model code and results for T. Luo, Y. Liu, and S. Moon, "Data Centers in Space: A Thermal and Energy Assessment of Orbital Computing" (manuscript, December 2026), University of Notre Dame. [Read the preprint](https://monsterlab.nd.edu/assets/689777/luo_data_centers_in_space_draft_2026_12_01.pdf).
 
 The model sizes a data center with a 10 MW IT load in three orbits and compares it with a facility of the same power on the ground. It computes the radiator area, the solar array, the batteries for eclipse, the mass to orbit, and the launch cost per year.
 

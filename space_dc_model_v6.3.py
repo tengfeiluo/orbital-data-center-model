@@ -1,23 +1,22 @@
-"""space_dc_model_v6.3.py — v6.3 (2026-09-24). Adds, from UM workshop discussions (9/24): (1) solar-array operating temperature and
-efficiency derating, solved per orbit from the array energy balance (AZUR 3G30C-Advanced datasheet: absorptivity <=0.91, power
-temperature coefficient -0.23%/K from dVmp/dT and dImp/dT at BOL, 28 C reference); (2) radiation shielding of the compute
-enclosures (10 mm Al equivalent, the Suncatcher dose basis), which depends on how many nodes the 10 MW is split into.
-With --pvtemp 0 --shield_mm 0 every v6.2 number is reproduced exactly.
-space_dc_model_v6.2.py — versioned model for the Joule Perspective, v6.2 (2026-09-22).
-v6.2 adds the operating-life and amortization parameters and the ANNUALIZED cost comparison (Prof. Luo, 2026-09-22): launch cost of one
-deployment (1+replace)·M·price is spread over life_years (baseline 5, sensitivity 10) and compared with the terrestrial ANNUAL budget
-(construction amortized over capex_amort_years, baseline 10, sensitivity 15; + electricity + maintenance). Masses, areas and every v6.1
-quantity are unchanged and are reproduced exactly (verified by verify_v6.2_masses.py). Legacy ten-year-total fields are kept for reference.
-v6.1 added (per the 2026-09-20 focused review): a 5% radiator-sizing allowance (10.71 MW sizing load; electrical demand unchanged),
-v6.1 adds (per the 2026-09-20 focused review): a 5% radiator-sizing allowance (10.71 MW sizing load; electrical demand unchanged),
-explicit pump-power assumptions, coating/direct-solar/matched-DoD/loss-heat sensitivities, capacity-convention statement, figure labels in the JSON.
-Single source of truth: every table/figure number in v6 is generated from the JSON this writes.
-Rebuilt after the 2026-09-19 audits: seasonal SSO eclipses from J2 dawn-dusk geometry, worst-event
-storage sizing with stated depth of discharge (DoD) and round-trip efficiency, recharge-closed PV
-sizing, housekeeping storage for the curtailed policy, overhead heat in the radiator load, one
-structure convention, launch-cost ALLOWANCE framing (no total cost of ownership), duty-normalized
-ceilings, a lumped transient for the isolated radiator field in eclipse, and programmatic sensitivities.
-Stdlib only.  Usage: python3 space_dc_model_v6.py [--servers KG_PER_KW] [--rad KG_M2] [--lhp 0|1] [--epack WH_KG]
+"""Orbital data center model, version 6.3.
+
+Sizes a data center with a 10 MW IT load in standard LEO, dawn-dusk SSO, and GEO, and compares its launch cost with the
+annual budget of a terrestrial facility of the same IT load. Accompanies T. Luo, Y. Liu, and S. Moon, "Data Centers in
+Space: A Thermal and Energy Assessment of Orbital Computing."
+
+The model covers:
+- orbit geometry: seasonal eclipses of the dawn-dusk SSO from J2 precession, and worst-case eclipses for LEO and GEO;
+- radiators: double-sided panels with Earth infrared and albedo loads, and a 5% sizing allowance (10.71 MW sizing load);
+- storage: sized to the longest eclipse with a stated depth of discharge (DoD) and round-trip efficiency;
+- solar arrays: sized to carry the load and recharge the storage, at the efficiency of their operating temperature
+  (AZUR 3G30C-Advanced data sheet: absorptivity <= 0.91, power temperature coefficient -0.23%/K, 28 C reference);
+- radiation shielding of the compute enclosures (10 mm Al equivalent), which depends on the number of nodes;
+- cost: the launch cost of one deployment, (1 + replacement allowance) x mass x price, is spread over the operating life
+  (baseline 5 years) and compared with the terrestrial annual budget (construction amortized over 10 years, electricity,
+  and maintenance). This is a launch-cost allowance, not a total cost of ownership.
+
+It uses only the Python standard library and writes all results to a JSON file.
+Usage: python3 space_dc_model_v6.3.py [--servers KG_PER_KW] [--rad KG_M2] [--lhp 0|1] [--epack WH_KG] (--help lists all)
 """
 import json, math as m, argparse, hashlib, datetime, os
 
@@ -26,12 +25,12 @@ ap.add_argument("--servers", type=float, default=5.0, help="compute hardware kg 
 ap.add_argument("--rad", type=float, default=5.0, help="radiator kg per m2 of PLANFORM area (15.4 = ISS assembly heritage, Oren & Howell 1995)")
 ap.add_argument("--lhp", type=int, default=1, help="1 = count 3,333 server-level LHPs at 3.5 kg each in the transport line")
 ap.add_argument("--epack", type=float, default=190.0, help="battery pack-level Wh/kg (150 conservative)")
-ap.add_argument("--rad_margin", type=float, default=1.05, help="radiator sizing allowance on the nominal 10.2 MW heat load (1.05 = agreed 5 percent)")
+ap.add_argument("--rad_margin", type=float, default=1.05, help="radiator sizing allowance on the nominal 10.2 MW heat load (1.05 = 5 percent)")
 ap.add_argument("--life", type=float, default=5.0, help="operating life of one orbital deployment in years over which its launch cost is annualized (5 baseline; 10 sensitivity)")
 ap.add_argument("--amort", type=float, default=10.0, help="straight-line amortization period of the terrestrial construction cost in years (10 baseline; 15 sensitivity)")
-ap.add_argument("--pvtemp", type=int, default=1, help="1 = derate PV efficiency to the array equilibrium temperature (v6.3); 0 = v6.2 behaviour")
+ap.add_argument("--pvtemp", type=int, default=1, help="1 = derate PV efficiency to the array equilibrium temperature (v6.3); 0 = constant rated efficiency")
 ap.add_argument("--nodes", type=int, default=1, help="number of nodes the IT load is split into, for the shielding surface area (1 = monolith)")
-ap.add_argument("--shield_mm", type=float, default=0.0, help="aluminium-equivalent shield thickness in the BASELINE, mm (0 = baseline: shielding is reported separately by architecture, see architecture_totals_t)")
+ap.add_argument("--shield_mm", type=float, default=0.0, help="aluminum-equivalent shield thickness in the BASELINE, mm (0 = baseline: shielding is reported separately by architecture, see architecture_totals_t)")
 ap.add_argument("--out", default="space_dc_results_v6.3.json")
 args = ap.parse_args()
 
@@ -43,13 +42,13 @@ P = dict(
     Q_IT=10.0e6, overhead_frac=0.02,             # 10 MW IT + 2% pumps/controls/margin = 10.2 MW, all rejected as heat
     sigma=5.670374419e-8, eps=0.90, alpha=0.12, S=1361.0, IR=240.0, albedo=0.30, T_rad=340.0,
     R=6378.137, mu=398600.4418, J2=1.08262668e-3, R_view=6371.0,
-    albedo_k={"LEO":0.35, "SSO":0.20, "GEO":0.35},  # orbit-average albedo weighting (approximation carried from v4/v5; stated)
+    albedo_k={"LEO":0.35, "SSO":0.20, "GEO":0.35},  # orbit-average albedo weighting (approximation)
     pv_eta=0.30, pv_kgm2=2.5, eta_rt=0.90,
     e_pack=args.epack, servers_kg_per_kW=args.servers, rad_kgm2=args.rad,
     n_lhp=3333, lhp_kg=3.5, pumped_loop_t=2.0, lhp_counted=bool(args.lhp),
     struct_frac=0.20,                            # 20% of subsystem subtotal (= 16.7% of total); one convention everywhere
     ground_capex_M=125e6, elec_price=0.07, PUE_ground=1.30, maint_frac=0.02, years=10, replace_launch=0.20,
-    life_years=args.life, capex_amort_years=args.amort,   # v6.2: annualized comparison
+    life_years=args.life, capex_amort_years=args.amort,   # annualized comparison
     prices={"LEO":[1400,200], "SSO":[1400,200], "GEO":[3000,1000]},
     DoD={"LEO":0.25, "SSO_A":0.50, "SSO_B":0.50, "GEO":0.80},   # scenario assumptions, NOT validated life data
     P_hk_frac=0.02,                              # housekeeping load carried through eclipse under the curtailed policy
@@ -80,7 +79,7 @@ def sso_dawn_dusk(h=600.0):
     return dict(alt_km=h, inc_deg=m.degrees(inc), period_min=T, beta_crit_deg=m.degrees(bcrit), beta_min_deg=m.degrees(bmin),
                 ecl_max_min=fmax*T, ecl_frac_max=fmax, eclipse_days=len(days), sun_fraction=sun/365,
                 cycles_per_yr=len(days)*1440/T, season_days_from_vernal_equinox=[min(days),max(days)],
-                note="eclipse season centres on one solstice; which one depends on the 06:00/18:00 choice of ascending node")
+                note="eclipse season centers on one solstice; which one depends on the 06:00/18:00 choice of ascending node")
 def leo_worst(h=400.0):
     a,n,T,bcrit=orbit(h); f=ecl_frac(a,0.0,bcrit)
     return dict(alt_km=h, period_min=T, ecl_max_min=f*T, ecl_frac_max=f, cycles_per_yr=1440/T*365.25,
@@ -103,9 +102,9 @@ th={n:thermal(n,orb[n]["alt_km"]) for n in orb}
 # ---------------- scenarios ----------------
 pv_ideal=P["S"]*P["pv_eta"]
 elec_annual=P["Q_IT"]*P["PUE_ground"]/1e3*8760*P["elec_price"]; maint_annual=P["maint_frac"]*P["ground_capex_M"]
-ground=P["ground_capex_M"]+P["years"]*(elec_annual+maint_annual)          # legacy v6.1 ten-year total ($229.7M), kept for reference only
+ground=P["ground_capex_M"]+P["years"]*(elec_annual+maint_annual)          # ten-year total ($229.7M), for reference only
 def ground_annual_of(amort): return P["ground_capex_M"]/amort+elec_annual+maint_annual
-ground_annual=ground_annual_of(P["capex_amort_years"])                      # v6.2 baseline: $12.5M + $7.97M + $2.5M = $23.0M/yr at 10-yr amortization
+ground_annual=ground_annual_of(P["capex_amort_years"])                      # baseline: $12.5M + $7.97M + $2.5M = $23.0M/yr at 10-yr amortization
 def pv_operating(orbname):
     """array equilibrium temperature and derated output (W/m2 while sunlit). Front: sun at normal incidence, emits at eps_front.
     Back: emits at eps_back and (conservatively) sees Earth with the same view factor as a nadir-facing radiator."""
@@ -143,7 +142,7 @@ def scenario(key, orbname, policy):
                          residual_annual_duty_M=(ground_annual*duty-la)/1e6,
                          launch_share_annual_life10=(launch/10)/ground_annual, residual_annual_life10_M=(ground_annual-launch/10)/1e6,
                          launch_share_annual_amort15=la/ground_annual_of(15.0), residual_annual_amort15_M=(ground_annual_of(15.0)-la)/1e6,
-                         launch_over_budget=launch/ground, allowable_nonlaunch_M=(ground-launch)/1e6))   # legacy 10-yr-total fields (v6.1)
+                         launch_over_budget=launch/ground, allowable_nonlaunch_M=(ground-launch)/1e6))   # ten-year-total fields, for reference
     ceiling=ground_annual*L/((1+P["replace_launch"])*M_tot*1e3)   # price at which annualized launch = annual budget
     ceiling_life10=ground_annual*10/((1+P["replace_launch"])*M_tot*1e3)
     ceiling_amort15=ground_annual_of(15.0)*L/((1+P["replace_launch"])*M_tot*1e3)
@@ -165,7 +164,7 @@ S=run_all()
 # ---------------- transient: isolated radiator field during the SSO eclipse (SSO-A, compute off, loop bypassed) --------
 def eclipse_transient(orbname="SSO", minutes=None):
     t=th[orbname]; o=orb[orbname]; minutes=minutes or o["ecl_max_min"]
-    A=t["area_planform_m2"]; C=t["rad_mass_t"]*1000*P["cp_Al"]                    # lumped aluminium panel field, J/K
+    A=t["area_planform_m2"]; C=t["rad_mass_t"]*1000*P["cp_Al"]                    # lumped aluminum panel field, J/K
     q_ir=P["eps"]*t["F"]*P["IR"]                                                   # eclipse: Earth IR only, no albedo
     T=P["T_rad"]; dt=1.0; hist=[]
     for s in range(int(minutes*60)):
@@ -173,14 +172,14 @@ def eclipse_transient(orbname="SSO", minutes=None):
         if s%60==0: hist.append(round(T,1))
     T_eq=(t["F"]*P["IR"]/(2*P["sigma"]))**0.25
     reheat_MJ=C*(P["T_rad"]-T)/1e6
-    return dict(model="lumped aluminium radiator field, cp 900 J/kg/K, both faces radiating, Earth IR on nadir face, no fluid mass, no fin gradients",
+    return dict(model="lumped aluminum radiator field, cp 900 J/kg/K, both faces radiating, Earth IR on nadir face, no fluid mass, no fin gradients",
                 C_MJ_per_K=C/1e6, area_m2=A, T_start_K=P["T_rad"], T_end_K=T, minutes=minutes, T_eq_eclipse_K=T_eq,
                 T_freeze_NH3_K=P["T_freeze_NH3"], margin_K=T-P["T_freeze_NH3"], reheat_MJ=reheat_MJ, reheat_min_at_full_load=reheat_MJ*1e6/P_total/60,
                 housekeeping_heat_MJ=P_total*P["P_hk_frac"]*minutes*60/1e6, T_per_minute=hist,
                 caveat="thin fin regions and fluid headers cool faster than the lumped average; a distributed model must demonstrate the margin")
 trans=eclipse_transient()
 
-# ---------------- sensitivities (regenerated from the same architecture) ----------------
+# ---------------- sensitivities ----------------
 def rerun(**over):
     saved={k:P[k] for k in over}; P.update(over)
     if "lhp_counted" in over or "pumped_loop_t" in over: P["transport_t"]=P["pumped_loop_t"]+(P["n_lhp"]*P["lhp_kg"]/1000 if P["lhp_counted"] else 0.0)
@@ -197,7 +196,7 @@ sens={
  "DoD":{"LEO 50%":rerun(DoD={**P["DoD"],"LEO":0.50}), "SSO_B 25%":rerun(DoD={**P["DoD"],"SSO_B":0.25}), "GEO 50%":rerun(DoD={**P["DoD"],"GEO":0.50})},
  "advanced (LDR 1 kg/m2 + PV 1000 W/kg)":{"adv":rerun(rad_kgm2=1.0, pv_kgm2=pv_ideal/1000.0)},
 }
-# --- reviewer-requested extras (v6.1) ---
+# ---------------- additional checks ----------------
 def coating_loss(orb,alpha_new):
     t=th[orb]; F=t["F"]; k=P["albedo_k"][orb]; z=P["eps"]*P["sigma"]*P["T_rad"]**4
     q0=2*z-(P["eps"]*F*P["IR"]+P["alpha"]*P["albedo"]*P["S"]*F*k); q1=2*z-(P["eps"]*F*P["IR"]+alpha_new*P["albedo"]*P["S"]*F*k); return 100*(1-q1/q0)
@@ -253,8 +252,8 @@ for k,v in S.items(): print(f"  {k:6s} PV at {(v['pv_T_K'] or 0)-273.15:5.1f} C,
 print('shield t by nodes:', {k:round(v,1) for k,v in arch_shield_t.items()}); print('EOL totals:', {k:round(v,1) for k,v in eol.items()})
 print('architecture totals t:', {n:{k:round(x,1) for k,x in d.items()} for n,d in arch.items()})
 print('architecture ceilings $/kg:', {n:{k:round(x) for k,x in d.items()} for n,d in arch_ceiling.items()})
-print(f"v6.2 | life {P['life_years']:g} yr | capex amortized over {P['capex_amort_years']:g} yr | annual budget ${ground_annual/1e6:.2f}M/yr (construction {P['ground_capex_M']/P['capex_amort_years']/1e6:.2f} + electricity {elec_annual/1e6:.2f} + maintenance {maint_annual/1e6:.2f}); 15-yr amortization ${ground_annual_of(15)/1e6:.2f}M/yr")
-print(f"v6 | servers {P['servers_kg_per_kW']} kg/kW | radiator {P['rad_kgm2']} kg/m2 planform | LHPs counted {P['lhp_counted']} (transport {P['transport_t']:.2f} t) | pack {P['e_pack']} Wh/kg | P_total {P_total/1e6:.2f} MW | ground budget ${ground/1e6:.1f}M")
+print(f"life {P['life_years']:g} yr | capex amortized over {P['capex_amort_years']:g} yr | annual budget ${ground_annual/1e6:.2f}M/yr (construction {P['ground_capex_M']/P['capex_amort_years']/1e6:.2f} + electricity {elec_annual/1e6:.2f} + maintenance {maint_annual/1e6:.2f}); 15-yr amortization ${ground_annual_of(15)/1e6:.2f}M/yr")
+print(f"servers {P['servers_kg_per_kW']} kg/kW | radiator {P['rad_kgm2']} kg/m2 planform | LHPs counted {P['lhp_counted']} (transport {P['transport_t']:.2f} t) | pack {P['e_pack']} Wh/kg | P_total {P_total/1e6:.2f} MW | ground budget ${ground/1e6:.1f}M")
 o=orb["SSO"]; print(f"SSO 600 km: i={o['inc_deg']:.2f} deg, T={o['period_min']:.2f} min, beta_min {o['beta_min_deg']:.1f} < beta_crit {o['beta_crit_deg']:.1f}, max eclipse {o['ecl_max_min']:.2f} min, {o['eclipse_days']} days (d{o['season_days_from_vernal_equinox'][0]}-{o['season_days_from_vernal_equinox'][1]} after vernal equinox), sunlit {o['sun_fraction']*100:.2f}%, {o['cycles_per_yr']:.0f} cycles/yr")
 print(f"LEO 400 km: T={orb['LEO']['period_min']:.1f} min, worst eclipse {orb['LEO']['ecl_max_min']:.1f} min ({orb['LEO']['ecl_frac_max']*100:.1f}%), {orb['LEO']['cycles_per_yr']:.0f} cycles/yr")
 hdr=f"{'':7s}{'sinkK':>6s}{'q':>6s}{'Arad':>6s}{'rad':>6s}{'Apv':>7s}{'PV':>6s}{'rechg':>7s}{'batt':>6s}{'serv':>5s}{'tr':>5s}{'str':>6s}{'TOTAL':>7s}{'kg/kW':>6s}{'duty':>6s}{'ceil':>6s}{'c*d':>6s}"

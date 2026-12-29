@@ -137,8 +137,8 @@
   "structure": "20% of subsystems",
   "sizing": "10.71 MW (10.2 nominal + 5%)"
  },
- "generated": "2026-09-25T21:49:24",
- "script_sha256": "810b83606f692127fc01dcc1c61ed09ba6e11651ec62a9d058af8492895bd0c3",
+ "generated": "2026-12-29T12:01:43",
+ "script_sha256": "95245712dcc0ab7e584a0a013189ab661501fea08da5bc4a0547bfb2a5c3d22f",
  "params": {
   "pv_temp_model": true,
   "pv_alpha": 0.91,
@@ -262,7 +262,7 @@
     45,
     137
    ],
-   "note": "eclipse season centres on one solstice; which one depends on the 06:00/18:00 choice of ascending node"
+   "note": "eclipse season centers on one solstice; which one depends on the 06:00/18:00 choice of ascending node"
   },
   "GEO": {
    "alt_km": 35786.0,
@@ -616,7 +616,7 @@
   }
  },
  "eclipse_transient_SSO_A": {
-  "model": "lumped aluminium radiator field, cp 900 J/kg/K, both faces radiating, Earth IR on nadir face, no fluid mass, no fin gradients",
+  "model": "lumped aluminum radiator field, cp 900 J/kg/K, both faces radiating, Earth IR on nadir face, no fluid mass, no fin gradients",
   "C_MJ_per_K": 41.00473433122139,
   "area_m2": 9112.163184715866,
   "T_start_K": 340.0,
